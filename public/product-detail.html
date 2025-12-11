@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - ShopHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">ShopHub</a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="cart.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)</a>
+                <div class="nav-auth" id="nav-auth">
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                    <a href="login.html" class="btn btn-secondary">Sign Up</a>
+                </div>
+                <div class="nav-user" id="nav-user" style="display: none;">
+                    <span id="user-name">Welcome</span>
+                    <button class="btn btn-outline" onclick="logout()">Logout</button>
+                </div>
+            </div>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-detail-container">
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="main-product-image" src="" alt="Product">
+                    </div>
+                    <div class="thumbnail-images">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="product-info">
+                    <h1 id="product-title"></h1>
+                    <div class="product-price" id="product-price"></div>
+                    <div class="product-rating">
+                        <span class="stars" id="product-rating"></span>
+                        <span id="product-reviews-count"></span>
+                    </div>
+                    
+                    <div class="product-availability">
+                        <span class="in-stock">In Stock</span>
+                        <span class="ships-from">Ships from Amazon</span>
+                    </div>
+
+                    <div class="purchase-options">
+                        <select id="quantity-select" class="quantity-select">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                        
+                        <div class="buy-buttons">
+                            <button class="btn btn-primary btn-large" onclick="addToCart()">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <a id="buy-now-button" href="#" class="btn btn-secondary btn-large">
+                                <i class="fas fa-bolt"></i> Buy Now
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="product-platforms">
+                        <h4>Available at:</h4>
+                        <div class="platform-buttons">
+                            <button class="platform-btn amazon" onclick="redirectToPlatform('amazon')">
+                                <i class="fab fa-amazon"></i> Amazon
+                            </button>
+                            <button class="platform-btn flipkart" onclick="redirectToPlatform('flipkart')">
+                                <i class="fas fa-shopping-bag"></i> Flipkart
+                            </button>
+                            <button class="platform-btn ebay" onclick="redirectToPlatform('ebay')">
+                                <i class="fab fa-ebay"></i> eBay
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-description">
+                        <h4>Description</h4>
+                        <p id="product-description"></p>
+                    </div>
+
+                    <div class="product-specs">
+                        <h4>Specifications</h4>
+                        <ul id="product-specifications"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="related-products">
+                <h2>Related Products</h2>
+                <div class="products-grid" id="related-products">
+                    <!-- Related products will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ShopHub</h3>
+                    <p>Your one-stop shop for all products from major retailers.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ShopHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="supabase/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/product-detail.js"></script>
+</body>
+</html>
